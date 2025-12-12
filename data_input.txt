@@ -1,0 +1,4 @@
+This is my first Python project.
+I will master Pandas.
+GitHub setup is next week.
+Money goal is in sight.
