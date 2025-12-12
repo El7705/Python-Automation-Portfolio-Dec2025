@@ -1,0 +1,49 @@
+import pandas as pd # <-- 1. REQUIRED: Import the Pandas library
+
+# --- 1. Load Data ---
+# Ensure 'student_marks.csv' is in the same folder!
+try:
+    df = pd.read_csv('student_marks.csv')
+    # print("Data loaded successfully.") # Optional confirmation
+except FileNotFoundError:
+    print("ERROR: student_marks.csv not found. Please create the CSV file first.")
+    exit() # Stop the script if the data isn't there
+
+
+# --- 2. Data Cleaning & Sorting (Creates df_sorted) ---
+
+# Drop rows where Marks or Attendance are missing (e.g., ID 104, 107)
+df_cleaned = df.dropna(subset=['Marks', 'Attendance']) 
+
+# Filter out invalid Marks (Marks > 100, e.g., ID 105)
+df_valid_marks = df_cleaned[df_cleaned['Marks'] <= 100]
+
+# Sort the data by Marks in descending order (highest first)
+df_sorted = df_valid_marks.sort_values(by='Marks', ascending=False)
+
+
+# --- MINI PROJECT #2: Student Marks Analyzer ---
+
+# Calculation and analysis code starts here (your original code is fine from this point on)
+print("\n--- Final Analysis Report ---")
+
+# Calculate 1. Topper
+topper = df_sorted.iloc[0]['Name']
+topper_marks = df_sorted.iloc[0]['Marks']
+print(f"1. Topper is: {topper} with {topper_marks} marks.")
+
+# Calculate 2. Average
+average_marks = df_sorted['Marks'].mean()
+print(f"2. Average Marks (Valid Students): {average_marks:.2f}")
+
+# Calculate 3. Pass Percentage (Assume passing is >= 40)
+passing_students = df_sorted[df_sorted['Marks'] >= 40]
+pass_percentage = (len(passing_students) / len(df_sorted)) * 100
+print(f"3. Pass Percentage: {pass_percentage:.2f}%")
+
+
+# 4. Save Clean Excel Output (Required Day 18 Task)
+OUTPUT_EXCEL = "Final_Marks_Report.xlsx"
+df_sorted.to_excel(OUTPUT_EXCEL, index=False) 
+
+print(f"\n[PROJECT 2 COMPLETE] Cleaned data saved to: {OUTPUT_EXCEL}")
